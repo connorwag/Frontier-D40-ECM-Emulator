@@ -103,3 +103,7 @@ The emulator also reads 0x354 B4, the VDC status from the ABS unit: `00` normal,
 [frontier_d40_2014.dbc](frontier_d40_2014.dbc) describes these and the other
 messages decoded so far, and marks what is unconfirmed. Log files named in the
 code and the DBC are not included here.
+
+## License
+
+[MIT](LICENSE)
