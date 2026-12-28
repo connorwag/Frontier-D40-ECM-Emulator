@@ -1,0 +1,135 @@
+VERSION "frontier_d40_2014 v0.6 2026-12-28"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	VAL_TABLE_
+
+BS_:
+
+BU_: ECM TCM ABS BCM HVAC
+
+BO_ 352 ECM_160: 7 ECM
+ SG_ Raw_160_B0B1 : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ LoadValue_160 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 384 ECM_180: 8 ECM
+ SG_ EngineRPM : 7|16@0+ (0.125,0) [0|8191.875] "rpm" Vector__XXX
+ SG_ LoadValue_180 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Counter_180 : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ BrakeSwitch_180 : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 386 ECM_182: 8 ECM
+ SG_ Raw_182_B4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Counter_182 : 40|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ BrakeSwitch_182 : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Raw_182_B7 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 505 ECM_1F9: 8 ECM
+ SG_ FanRequest : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ACCompressorCmd : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ EngineRPM_1F9 : 23|16@0+ (0.125,0) [0|8191.875] "rpm" Vector__XXX
+ SG_ Raw_1F9_B6 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1361 ECM_551: 8 ECM
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ Raw_551_B1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ CheckEngineLamp : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1408 ECM_580: 8 ECM
+ SG_ RPMRelated_580 : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 1762 ECM_6E2: 8 ECM
+ SG_ Raw_6E2_B3 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Raw_6E2_B4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 372 TCM_174: 8 TCM
+ SG_ TCMRange : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Counter_174 : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 1057 Shifter_421: 3 TCM
+ SG_ ShiftPosition : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 374 TCM_176: 7 TCM
+ SG_ Counter_176 : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 375 TCM_177: 6 TCM
+ SG_ Raw_177_B1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1376 TCM_560: 4 TCM
+ SG_ FluidTemp_560 : 0|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 734 Msg_2DE: 8 Vector__XXX
+ SG_ Range1Indicator : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 644 ABS_WheelSpeedFront: 8 ABS
+ SG_ WheelSpeed_Front1 : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ WheelSpeed_Front2 : 23|16@0+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 645 ABS_WheelSpeedRear: 8 ABS
+ SG_ WheelSpeed_Rear1 : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ WheelSpeed_Rear2 : 23|16@0+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 852 ABS_354: 8 ABS
+ SG_ VehicleSpeed : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ VDC_Status : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BrakeSwitch_354 : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 861 BCM_35D: 8 BCM
+ SG_ ACRequest : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BrakeSwitch_35D : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1355 HVAC_54B: 8 HVAC
+ SG_ ACSwitch : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+CM_ "2014 Nissan Frontier D40 2WD, 4.0 V6 auto. 500 kbps, 11-bit IDs, OBD pins 6/14. Decoded from stock logs captured 2026-12-24. Signals named Raw_* are not decoded yet.";
+CM_ BU_ ECM "These 7 IDs stop when the ECM is unplugged: 0x160, 0x180, 0x182, 0x1F9 (10 ms), 0x551, 0x580, 0x6E2 (100 ms).";
+CM_ BU_ TCM "Inside the gearbox. These 5 IDs stop when it loses power: 0x174, 0x176, 0x177 (10 ms), 0x421 (60 ms), 0x560 (100 ms). The gear display is then blank; no VDC or ABS warning (parked, engine off).";
+CM_ BO_ 372 "Stops when the gearbox computer loses power (fuses F19 and 22 pulled, gearbox_unplugged.csv 2026-12-28). VDC_Status stayed normal without it (parked, engine off).";
+CM_ BO_ 374 "Stops when the gearbox computer loses power (fuses F19 and 22 pulled, gearbox_unplugged.csv 2026-12-28). VDC_Status stayed normal without it (parked, engine off).";
+CM_ BO_ 375 "Stops when the gearbox computer loses power (fuses F19 and 22 pulled, gearbox_unplugged.csv 2026-12-28). VDC_Status stayed normal without it (parked, engine off).";
+CM_ BO_ 1057 "Stops when the gearbox computer loses power (fuses F19 and 22 pulled, gearbox_unplugged.csv 2026-12-28). VDC_Status stayed normal without it (parked, engine off).";
+CM_ BO_ 1376 "Stops when the gearbox computer loses power (fuses F19 and 22 pulled, gearbox_unplugged.csv 2026-12-28). VDC_Status stayed normal without it (parked, engine off).";
+CM_ BO_ 352 "Removing this frame for 13 s (key on, engine off, ECM emulated) did not change VDC_Status.";
+CM_ BO_ 384 "Drives the tachometer. If missing for about 2 s the ABS sets VDC_Status to 0xA0, latched until the next key cycle.";
+CM_ BO_ 505 "If this frame is missing the radiator fan runs (looks like a fail-safe). Losing it for 12 s did not change VDC_Status (parked, engine off, ECM emulated).";
+CM_ BO_ 386 "Losing this frame for 14 s did not change VDC_Status (parked, engine off, ECM emulated).";
+CM_ BO_ 1408 "Losing this frame for 20 s did not change VDC_Status (parked, engine off, ECM emulated).";
+CM_ BO_ 1762 "Losing this frame for 14 s did not change VDC_Status (parked, engine off, ECM emulated).";
+CM_ BO_ 1361 "If this frame is missing the check engine light comes on. Losing it for 18 s did not change VDC_Status (parked, engine off, ECM emulated).";
+CM_ SG_ 1361 CheckEngineLamp "Check engine lamp command, confirmed on the truck. 1 at key-on, 0 once cranking, 1 after the engine stops. Blinks about 1 s on/off from 20 s after key-on in keyon_engineoff.csv (readiness status).";
+CM_ SG_ 352 LoadValue_160 "Follows engine load; b3 high byte, b2 low byte. Meaning and scale unconfirmed.";
+CM_ SG_ 352 Raw_160_B0B1 "Rises with load. Meaning unconfirmed.";
+CM_ SG_ 384 EngineRPM "Confirmed: rev steps at 1500/2000/2500, warm idle ~700.";
+CM_ SG_ 384 LoadValue_180 "Follows engine load; b5 high byte, b4 low byte. Meaning and scale unconfirmed.";
+CM_ SG_ 384 Counter_180 "Rolling counter 0-15, increments every frame.";
+CM_ SG_ 384 BrakeSwitch_180 "1 = brake pedal pressed. Byte 7 otherwise reads 0x10.";
+CM_ SG_ 386 Raw_182_B4 "With Raw_182_B7 appears to form a load value (B4 high, B7 low). Unconfirmed.";
+CM_ SG_ 386 Counter_182 "Rolling counter 0-15, increments every frame.";
+CM_ SG_ 505 ACCompressorCmd "1 = ECM commands A/C compressor. Only seen with the engine running. Whole frame is zero with key on, engine off.";
+CM_ SG_ 505 FanRequest "Radiator fan request, confirmed on the truck with the ECM emulated: 1 = low, 2 = high. 3 seemed the same as 2 but was only tried briefly. Always 0 in the stock logs (up to 91 degC).";
+CM_ SG_ 505 Raw_1F9_B6 "Jumps to ~120 then decays to ~85 during rev steps. Not a fan request by itself: 40, 80 and 120 did nothing with the ECM emulated. Meaning unknown.";
+CM_ SG_ 1361 CoolantTemp "Offset -40 gives 15 to 61 degC over cold start. Gauge needle seen on the truck: 40 = bottom, 60 = 1/8, 80 to 100 = 1/3, 110 = 1/2, 120 = 3/4. rusEFI Nissan dash code uses +45 instead (temp = raw - 45); verify against a scan tool reading.";
+CM_ SG_ 1408 RPMRelated_580 "b0 high, b1 low. Tracks RPM (correlation 0.98) at roughly rpm/2.8; not a clean factor. rusEFI lists 0x580 as a second RPM source.";
+CM_ SG_ 1361 Raw_551_B1 "Changes every frame; possibly fuel consumption. Unconfirmed.";
+CM_ SG_ 372 TCMRange "0xAA = P or N, 0x99 = R, 0x11 = D/3/2/1.";
+CM_ SG_ 1057 ShiftPosition "Shifter gate P R N D 3 2 1. Reads 0x0C instead of 0x08 for the first 2 s after key-on in P.";
+CM_ SG_ 1376 FluidTemp_560 "Probably gearbox fluid temperature: 12 degC on a cold truck, rises slowly with the engine running. Offset assumed. 0 for the first frames after key-on.";
+CM_ SG_ 734 Range1Indicator "Set only with the shifter in 1.";
+CM_ SG_ 644 WheelSpeed_Front1 "Moves with wheel speed; left/right and scale unconfirmed.";
+CM_ SG_ 645 WheelSpeed_Rear1 "Moves with wheel speed; left/right and scale unconfirmed.";
+CM_ SG_ 852 VehicleSpeed "Moves with vehicle speed; scale unconfirmed.";
+CM_ SG_ 852 VDC_Status "0x00 = normal. 0x2A for about 1.8 s after key-on (probably self-test). 0xA0 = ECM missing (slip/VDC lamp on). 0xAA then 0xA8 seen briefly in logs with an engine start; meaning unconfirmed.";
+CM_ SG_ 861 ACRequest "Follows the A/C button.";
+CM_ SG_ 1355 ACSwitch "0x0C = A/C off, 0x7C = A/C on.";
+
+VAL_ 1057 ShiftPosition 0 "Between" 8 "P" 16 "R" 24 "N" 32 "D" 80 "3" 72 "2" 64 "1" ;
+VAL_ 372 TCMRange 170 "P_or_N" 153 "R" 17 "Drive_range" ;
+VAL_ 505 FanRequest 0 "Off" 1 "Low" 2 "High" ;
+VAL_ 852 VDC_Status 0 "Normal" 42 "SelfTest" 160 "ECM_Missing" ;
+VAL_ 1355 ACSwitch 12 "Off" 124 "On" ;
